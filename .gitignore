@@ -11,3 +11,6 @@
 *.test
 *.out
 *.prof
+
+# Local Impeccable staging files
+.impeccable/staging/
