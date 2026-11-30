@@ -1,0 +1,136 @@
+[
+  {
+    "name": "spanish_mixed_aspect_overlap",
+    "input": {
+      "id": "REV-ES-001",
+      "text": "Muy buena atención en el mostrador, pero esperé 20 minutos para pagar y el café llegó tibio.",
+      "locale": "es"
+    },
+    "expected": {
+      "id": "REV-ES-001",
+      "id_provided": true,
+      "locale": "es",
+      "sentiment": "mixed",
+      "score": 0.05,
+      "confidence": 0.72,
+      "summary": "Positive counter service offset by checkout wait time and lukewarm coffee.",
+      "aspects": [
+        {
+          "name": "Service",
+          "sentiment": "positive",
+          "evidence": "Muy buena atención en el mostrador"
+        },
+        {
+          "name": "Wait time",
+          "sentiment": "negative",
+          "evidence": "esperé 20 minutos para pagar"
+        },
+        {
+          "name": "Product quality",
+          "sentiment": "negative",
+          "evidence": "el café llegó tibio"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Muy buena atención en el mostrador",
+          "aspect": "Service"
+        },
+        {
+          "quote": "esperé 20 minutos para pagar",
+          "aspect": "Wait time"
+        },
+        {
+          "quote": "el café llegó tibio",
+          "aspect": "Product quality"
+        }
+      ],
+      "requires_human_review": true
+    }
+  },
+  {
+    "name": "english_sarcasm_ambiguous",
+    "input": {
+      "id": "REV-EN-002",
+      "text": "Oh great, another 40-minute wait for cold fries. Truly a five-star experience.",
+      "locale": "en"
+    },
+    "expected": {
+      "id": "REV-EN-002",
+      "id_provided": true,
+      "locale": "en",
+      "sentiment": "ambiguous",
+      "score": -0.65,
+      "confidence": 0.62,
+      "summary": "Likely sarcastic praise paired with explicit complaints about wait time and cold food.",
+      "aspects": [
+        {
+          "name": "Wait time",
+          "sentiment": "negative",
+          "evidence": "another 40-minute wait"
+        },
+        {
+          "name": "Food temperature",
+          "sentiment": "negative",
+          "evidence": "cold fries"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "another 40-minute wait for cold fries",
+          "aspect": "Wait time"
+        },
+        {
+          "quote": "Truly a five-star experience.",
+          "aspect": "Overall"
+        }
+      ],
+      "requires_human_review": true
+    }
+  },
+  {
+    "name": "missing_id_and_locale_with_aspect_overlap",
+    "input": {
+      "id": "",
+      "text": "Fast delivery and friendly courier, though the package arrived slightly dented.",
+      "locale": ""
+    },
+    "expected": {
+      "id": "NO-ID",
+      "id_provided": false,
+      "locale": "auto",
+      "sentiment": "mixed",
+      "score": 0.35,
+      "confidence": 0.81,
+      "summary": "Fast delivery and friendly courier contrasted with minor packaging damage.",
+      "aspects": [
+        {
+          "name": "Delivery speed",
+          "sentiment": "positive",
+          "evidence": "Fast delivery"
+        },
+        {
+          "name": "Courier attitude",
+          "sentiment": "positive",
+          "evidence": "friendly courier"
+        },
+        {
+          "name": "Packaging",
+          "sentiment": "negative",
+          "evidence": "package arrived slightly dented"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Fast delivery and friendly courier",
+          "aspect": "Delivery speed"
+        },
+        {
+          "quote": "the package arrived slightly dented",
+          "aspect": "Packaging"
+        }
+      ],
+      "requires_human_review": true
+    }
+  }
+]
