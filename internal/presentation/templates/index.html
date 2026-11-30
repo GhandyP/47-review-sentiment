@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Copy.PageTitle}}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3E7C8;color:#173A33;font:16px/1.45 Arial,system-ui,-apple-system,sans-serif}
+header{min-height:86px;background:#173A33;color:#F3E7C8;padding:17px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:8px solid #EF6D42}
+.brand{font-size:24px;font-weight:800;letter-spacing:.03em}
+.brand small{font-weight:600;opacity:.85;font-size:16px}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.toggle a{color:#F3E7C8;text-decoration:none;padding:4px 8px;border-radius:3px}
+.toggle a[aria-current="page"]{background:#EF6D42;color:#211D16}
+.toggle a:focus-visible,.button:focus-visible,.link-btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #EF6D42;outline-offset:2px}
+.wrap{max-width:1280px;margin:38px auto;padding:0 24px 48px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.intro h1{font-size:34px;line-height:1.15;margin:0}
+.intro p{margin:6px 0 0;color:#48635B}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:#FFFAF0;border:1px solid #D8CBA9;padding:26px;border-radius:4px;box-shadow:0 8px 0 #E0D1AE;min-width:0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:#8A4A35;text-transform:uppercase}
+.panel h2{font-size:21px;margin:8px 0 18px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea{width:100%;border:1px solid #9AA89A;background:#FFFDF7;border-radius:3px;padding:12px;font:inherit;color:#173A33}
+textarea{min-height:150px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px}
+.button{background:#EF6D42;color:#211D16;border:0;padding:13px 20px;font-weight:800;font-size:15px;border-radius:3px;cursor:pointer}
+.button:hover{filter:brightness(.96)}
+.link-btn{background:transparent;border:1px solid #173A33;color:#173A33;padding:11px 14px;font-weight:700;font-size:14px;border-radius:3px;cursor:pointer}
+.link-btn:hover{background:#F3E7C8}
+.alert{background:#FCE5DC;border-left:5px solid #B6381A;color:#5A1B0C;padding:12px 14px;margin-bottom:16px;font-weight:700;border-radius:2px}
+.notice{background:#EDF3EF;border-left:4px solid #173A33;color:#173A33;padding:10px 12px;margin:0 0 14px;font-size:14px}
+.demo{font-size:11px;font-weight:800;letter-spacing:.09em;color:#8A4A35;text-transform:uppercase}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;font-size:13px;color:#48635B}
+.pill{display:inline-block;background:#F3E7C8;border:1px solid #D8CBA9;color:#173A33;padding:2px 8px;border-radius:3px;font-weight:700}
+.sentiment{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px;background:#F0B84B;color:#173A33;font-weight:800;font-size:20px;border-radius:2px}
+.sentiment span{font-size:16px;font-weight:700}
+.summary{margin:14px 0 8px;color:#173A33}
+.aspect{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #D8CBA9;align-items:start}
+.aspect-head b{display:block;font-size:14px}
+.aspect-tag{display:inline-block;margin-top:4px;font-size:12px;color:#48635B;font-weight:700}
+.quote{border-left:4px solid #EF6D42;padding-left:12px;color:#354E47;overflow-wrap:anywhere}
+.empty-lead{margin:0 0 16px;color:#48635B;font-size:15px}
+.fine{font-size:12px;color:#52665E;margin:18px 0 0}
+@media (max-width:860px){
+  header{padding:14px 18px}
+  .brand{font-size:20px}
+  .wrap{margin:24px auto;padding:0 16px 36px}
+  .intro h1{font-size:26px}
+  .layout{grid-template-columns:1fr}
+  .aspect{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">REVIEW SENTIMENT <small>{{.Copy.BrandSub}}</small></div>
+  <nav class="toggle" aria-label="Language">
+    <a href="/?lang=es" {{if .IsES}}aria-current="page"{{end}}>ES</a>
+    <span aria-hidden="true">|</span>
+    <a href="/?lang=en" {{if .IsEN}}aria-current="page"{{end}}>EN</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>{{.Copy.Headline}}</h1>
+      <p>{{.Copy.Subheadline}}</p>
+    </div>
+    <span class="eyebrow">{{.Copy.ModeBadge}}</span>
+  </div>
+  <div class="layout">
+    <section class="panel" aria-labelledby="form-heading">
+      <div class="eyebrow">{{.Copy.FormEyebrow}}</div>
+      <h2 id="form-heading">{{.Copy.FormHeading}}</h2>
+      {{if .ErrorMessage}}
+      <div class="alert" role="alert">{{.ErrorMessage}}</div>
+      {{end}}
+      <form method="post" action="/analyze">
+        <input type="hidden" name="lang" value="{{.Lang}}">
+        <label for="review_id">{{.Copy.IDLabel}}</label>
+        <input id="review_id" name="review_id" type="text" value="{{.Form.ReviewID}}" placeholder="{{.Copy.IDPlaceholder}}" autocomplete="off">
+        <label for="review_text">{{.Copy.TextLabel}}</label>
+        <textarea id="review_text" name="review_text" placeholder="{{.Copy.TextPlaceholder}}" required>{{.Form.Text}}</textarea>
+        <div class="actions">
+          <button class="button" type="submit">{{.Copy.SubmitButton}}</button>
+          <button class="link-btn" type="button" id="load-demo-btn" data-id="{{.Copy.DemoSampleID}}" data-text="{{.Copy.DemoSampleText}}">{{.Copy.ExampleButton}}</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="result-heading">
+      {{if .Result}}
+        <div class="eyebrow">{{.Copy.ResultEyebrow}} · {{if .Result.IDProvided}}{{.Result.ID}}{{else}}{{.Copy.NoIDBadge}}{{end}}</div>
+        <h2 id="result-heading">{{.Copy.ResultHeading}}</h2>
+        {{if .Result.RedactedPII}}
+        <div class="notice">{{.Copy.PIINotice}}</div>
+        {{end}}
+        <div class="meta-row">
+          <span class="pill">ID: {{.Result.ID}}</span>
+          {{if .Result.Locale}}<span class="pill">{{.Copy.LocaleLabel}}: {{.Result.Locale}}</span>{{end}}
+          {{if .Result.ScoreFormatted}}<span class="pill">{{.Copy.ScoreLabel}}: {{.Result.ScoreFormatted}}</span>{{end}}
+        </div>
+        <div class="sentiment">{{.SentimentText}} <span>· {{.ConfidenceText}}</span></div>
+        {{if .Result.Summary}}
+        <p class="summary">{{.Result.Summary}}</p>
+        {{end}}
+        {{range .Result.Aspects}}
+        <div class="aspect">
+          <div class="aspect-head">
+            <b>{{.Name}}</b>
+            <span class="aspect-tag">{{index $.AspectSentLabel .SentimentKey}}</span>
+          </div>
+          <div class="quote">“{{.Quote}}”</div>
+        </div>
+        {{end}}
+        <p class="fine">{{.Copy.SafetyNotice}}</p>
+      {{else}}
+        <div class="demo">{{.Copy.DemoTag}}</div>
+        <h2 id="result-heading">{{.Copy.EmptyHeading}}</h2>
+        <p class="empty-lead">{{.Copy.EmptyExplain}}</p>
+        <div class="sentiment">{{.Copy.DemoSentiment}} <span>· {{.Copy.DemoConfidence}}</span></div>
+        <div class="aspect">
+          <div class="aspect-head"><b>{{.Copy.DemoAspect1}}</b></div>
+          <div class="quote">{{.Copy.DemoQuote1}}</div>
+        </div>
+        <div class="aspect">
+          <div class="aspect-head"><b>{{.Copy.DemoAspect2}}</b></div>
+          <div class="quote">{{.Copy.DemoQuote2}}</div>
+        </div>
+        <p class="fine">{{.Copy.SafetyNotice}}</p>
+      {{end}}
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById("load-demo-btn");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    var idInput = document.getElementById("review_id");
+    var textInput = document.getElementById("review_text");
+    if (idInput) idInput.value = btn.getAttribute("data-id") || "";
+    if (textInput) textInput.value = btn.getAttribute("data-text") || "";
+  });
+})();
+</script>
+</body>
+</html>
